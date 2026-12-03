@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.8.5
+
+- `is_shapes` `^0.7.0` and `checked_json` `^0.5.0` (`is_shapes` 0.7 requires
+  it), so an app on `is_shapes` 0.7 can still use this package until it moves
+  to `is_conversation_vocabulary`.
+- `toJson` for `Deleted` and `Restored` builds its `JsonObject` at run time:
+  `JsonObject.of` is no longer `const`, since it checks nesting depth.
+- The example stands in a parsed `TurnId`, since `TurnId.of` is gone.
+
 ## 0.8.4
 
 - Discontinued in favour of `is_conversation_vocabulary`; the README says

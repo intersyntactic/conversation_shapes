@@ -1,6 +1,4 @@
 // An agent naming itself, a person's message, and the agent's reply to it.
-import 'dart:typed_data';
-
 import 'package:is_conversation_shapes/is_conversation_shapes.dart';
 import 'package:is_shapes/is_shapes.dart';
 
@@ -40,8 +38,11 @@ void main() {
   print('${onlyAQuote.author} quoted ${onlyAQuote.quotes?.author}');
 
   // The trajectory delivers back a TurnId for `said` once it's appended;
-  // here we stand one in, since nothing is actually being stored.
-  final saidId = TurnId.of(Uint8List(0));
+  // here we stand in one the logbook might have given, since nothing is
+  // actually being stored.
+  final saidId = TurnId.parse(
+    '9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08',
+  )!;
 
   // The agent's reply answers it by that id, not by matching text.
   final reply = ReplyText(by: id, answers: saidId, text: 'nearly there');
